@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coffee Moda | Especialistas en Tallas Grandes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --verde-principal: #2C5F2D;
+            --verde-oscuro: #1A3A1B;
+            --verde-claro: #4A7C4B;
+            --negro: #1a1a1a;
+            --gris-oscuro: #333;
+            --gris-medio: #666;
+            --gris-claro: #f5f5f5;
+            --blanco: #ffffff;
+            --beige: #C9B896;
+            --sombra: rgba(0,0,0,0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--gris-claro);
+            color: var(--gris-oscuro);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease-out;
+        }
+
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--negro) 0%, #2d2d2d 100%);
+            padding: 2rem 1rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(44,95,45,0.1) 0%, transparent 70%);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .logo-container {
+            position: relative;
+            z-index: 1;
+            max-width: 280px;
+            margin: 0 auto;
+            background: var(--blanco);
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--verde-principal);
+            margin: 0;
+            line-height: 1;
+        }
+
+        .logo-sub {
+            font-size: 0.9rem;
+            color: var(--gris-medio);
+            margin-top: 0.5rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .tagline {
+            color: var(--blanco);
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            margin-top: 1.5rem;
+            font-weight: 400;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .since {
+            color: var(--beige);
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+            font-weight: 300;
+        }
+
+        .cta-main {
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            color: var(--blanco);
+            text-decoration: none;
+            padding: 1.2rem 2rem;
+            border-radius: 50px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin: 2rem 0;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+
+        .cta-main:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.6);
+        }
+
+        .cta-main svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .section {
+            background: var(--blanco);
+            margin: 1.5rem 0;
+            border-radius: 20px;
+            padding: 2rem 1.5rem;
+            box-shadow: 0 2px 10px var(--sombra);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--verde-principal);
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--verde-principal);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section-title::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(to right, var(--verde-principal), transparent);
+            margin-left: 1rem;
+        }
+
+        .services-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .service-card {
+            background: linear-gradient(135deg, var(--gris-claro) 0%, var(--blanco) 100%);
+            border: 2px solid transparent;
+            border-radius: 15px;
+            padding: 1.5rem;
+            position: relative;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .service-card:hover {
+            border-color: var(--verde-principal);
+            transform: translateX(5px);
+            box-shadow: 0 4px 12px rgba(44,95,45,0.15);
+        }
+
+        .service-price {
+            position: absolute;
+            top: -10px;
+            right: 20px;
+            background: var(--verde-principal);
+            color: var(--blanco);
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            box-shadow: 0 2px 8px rgba(44,95,45,0.3);
+        }
+
+        .service-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            color: var(--negro);
+            margin-bottom: 0.5rem;
+        }
+
+        .service-desc {
+            color: var(--gris-medio);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .service-features {
+            margin-top: 0.8rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .feature-tag {
+            background: rgba(44,95,45,0.1);
+            color: var(--verde-principal);
+            padding: 0.2rem 0.6rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .story-content {
+            font-size: 0.95rem;
+            line-height: 1.8;
+            color: var(--gris-oscuro);
+        }
+
+        .story-highlight {
+            background: linear-gradient(120deg, rgba(44,95,45,0.1) 0%, rgba(44,95,45,0.05) 100%);
+            padding: 1rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+            border-left: 3px solid var(--verde-principal);
+            font-style: italic;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.8rem;
+            margin-top: 1rem;
+        }
+
+        .gallery-item {
+            aspect-ratio: 1;
+            background: var(--gris-claro);
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.02);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+            padding: 1rem 0.5rem 0.5rem;
+            color: var(--blanco);
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .btn-secondary {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+            background: var(--blanco);
+            color: var(--verde-principal);
+            text-decoration: none;
+            padding: 1rem;
+            border-radius: 12px;
+            border: 2px solid var(--verde-principal);
+            font-weight: 600;
+            margin: 0.8rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: var(--verde-principal);
+            color: var(--blanco);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(44,95,45,0.2);
+        }
+
+        .btn-secondary svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .lead-magnet {
+            background: linear-gradient(135deg, var(--verde-principal) 0%, var(--verde-oscuro) 100%);
+            color: var(--blanco);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .lead-magnet::before {
+            content: '📖';
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            font-size: 8rem;
+            opacity: 0.1;
+            transform: rotate(-15deg);
+        }
+
+        .lead-magnet h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .lead-magnet p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-magnet {
+            background: var(--blanco);
+            color: var(--verde-principal);
+            text-decoration: none;
+            padding: 0.8rem 2rem;
+            border-radius: 25px;
+            font-weight: 700;
+            display: inline-block;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-magnet:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .zones-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .zone-tag {
+            background: var(--gris-claro);
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: var(--gris-oscuro);
+            border: 1px solid #ddd;
+        }
+
+        .footer {
+            background: var(--negro);
+            color: var(--blanco);
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-top: 2rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .social-links a {
+            color: var(--blanco);
+            font-size: 1.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: var(--verde-principal);
+        }
+
+        .footer-text {
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+
+        .footer-signature {
+            color: var(--beige);
+            font-family: 'Playfair Display', serif;
+            margin-top: 0.5rem;
+        }
+
+        @media (max-width: 480px) {
+            .tagline {
+                font-size: 0.9rem;
+                letter-spacing: 1px;
+            }
+            
+            .section {
+                padding: 1.5rem 1rem;
+            }
+            
+            .service-price {
+                font-size: 1rem;
+                padding: 0.2rem 0.8rem;
+            }
+
+            .logo-text {
+                font-size: 2rem;
+            }
+        }
+
+        .text-center { text-align: center; }
+        .mt-1 { margin-top: 1rem; }
+        .mb-1 { margin-bottom: 1rem; }
+        
+        .icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header con Logo Placeholder -->
+    <header class="header">
+        <div class="logo-container">
+            <h1 class="logo-text">COFFEE<br>MODA</h1>
+            <p class="logo-sub">Especialistas en Tallas Grandes</p>
+        </div>
+        <p class="tagline">Asesoría & Personal Shopper</p>
+        <p class="since">Empoderando mujeres reales desde 2020</p>
+        
+        <a href="https://wa.me/584242013631?text=Hola%20Rossy,%20vi%20tu%20página%20y%20quiero%20agendar%20una%20asesoría" class="cta-main" target="_blank">
+            <svg fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+            Agendar Asesoría por WhatsApp
+        </a>
+        <p style="color: rgba(255,255,255,0.7); font-size: 0.8rem;">Respuesta inmediata • Lunes a Sábado</p>
+    </header>
+
+    <div class="container">
+
+        <!-- Servicios -->
+        <section class="section animate-on-scroll">
+            <h2 class="section-title">Servicios Disponibles</h2>
+            
+            <div class="services-grid">
+                <div class="service-card" onclick="window.open('https://wa.me/584242013631?text=Hola,%20quiero%20la%20Asesoría%20Express%20de%20$10', '_blank')">
+                    <span class="service-price">$10</span>
+                    <h3 class="service-name">Asesoría Express</h3>
+                    <p class="service-desc">15 minutos online donde resolvemos tus dudas específicas y te doy 3 combinaciones de outfits ideales para tu cuerpo y estilo.</p>
+                    <div class="service-features">
+                        <span class="feature-tag">Videollamada</span>
+                        <span class="feature-tag">3 Outfits</span>
+                        <span class="feature-tag">Rápido</span>
+                    </div>
+                </div>
+
+                <div class="service-card" onclick="window.open('https://wa.me/584242013631?text=Hola,%20quiero%20el%20Personal%20Shopper%20de%20$20', '_blank')">
+                    <span class="service-price">$20</span>
+                    <h3 class="service-name">Personal Shopper</h3>
+                    <p class="service-desc">Selección curada de prendas según tu presupuesto, estilo y necesidades. Incluye 1 hora de prueba y asesoría personalizada.</p>
+                    <div class="service-features">
+                        <span class="feature-tag">Selección Curada</span>
+                        <span class="feature-tag">1h Prueba</span>
+                        <span class="feature-tag">Presupuesto</span>
+                    </div>
+                </div>
+
+                <div class="service-card" onclick="window.open('https://wa.me/584242013631?text=Hola,%20quiero%20el%20Domicilio%20Premium%20de%20$30', '_blank')">
+                    <span class="service-price">$30</span>
+                    <h3 class="service-name">Domicilio Premium</h3>
+                    <p class="service-desc">Llevo la tienda a tu casa. Prendas seleccionadas exclusivamente para ti, prueba en la comodidad de tu hogar, 2 horas de servicio.</p>
+                    <div class="service-features">
+                        <span class="feature-tag">A Domicilio</span>
+                        <span class="feature-tag">2h Servicio</span>
+                        <span class="feature-tag">Comodidad</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mi Historia -->
+        <section class="section animate-on-scroll">
+            <h2 class="section-title">Mi Historia</h2>
+            <div class="story-content">
+                <p>Cerré mi tienda física. Pero no mi propósito. 💚</p>
+                
+                <div class="story-highlight">
+                    "Hace tiempo tomé la decisión más difícil: cerrar el local físico de Coffee Moda. Pero mi compromiso con las mujeres tallas plus sigue más fuerte que nunca."
+                </div>
+                
+                <p>Por eso nació este nuevo modelo: <strong>asesoría de imagen y selección curada a domicilio</strong>. Porque entiendo que vestirse bien no es solo cuestión de ropa, es sentirte vista, valorada y empoderada.</p>
+                
+                <p style="margin-top: 1rem; color: var(--verde-principal); font-weight: 600;">5 años acompañando mujeres reales. 16.7 mil seguidoras que confían en mi criterio. Y tú, ¿lista para transformar tu imagen?</p>
+            </div>
+        </section>
+
+        <!-- Transformaciones -->
+        <section class="section animate-on-scroll">
+            <h2 class="section-title">Transformaciones Reales</h2>
+            <p style="color: var(--gris-medio); font-size: 0.9rem; margin-bottom: 1rem;">Antes y después de nuestras clientas. Resultados que hablan por sí solos.</p>
+            
+            <div class="gallery">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=400&fit=crop" alt="Transformación 1">
+                    <div class="gallery-overlay">María G.</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400&h=400&fit=crop" alt="Transformación 2">
+                    <div class="gallery-overlay">Ana P.</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=400&h=400&fit=crop" alt="Transformación 3">
+                    <div class="gallery-overlay">Carla R.</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=400&h=400&fit=crop" alt="Transformación 4">
+                    <div class="gallery-overlay">Diana M.</div>
+                </div>
+            </div>
+            
+            <p style="text-align: center; margin-top: 1rem; font-size: 0.85rem; color: var(--gris-medio);">
+                📸 Síguenos en <strong>@coffeemodave</strong> para más transformaciones
+            </p>
+        </section>
+
+        <!-- Guía Gratis -->
+        <section class="animate-on-scroll" style="margin: 2rem 0;">
+            <div class="lead-magnet">
+                <h3>🎁 Guía Gratis: 5 Reglas de Oro</h3>
+                <p>Para vestir tallas plus con estilo y confianza. Descarga inmediata, sin registro.</p>
+                <a href="https://drive.google.com/file/d/1sMPLiUql3OW6q2uDoRwUrjI0GpYtT7RW/view?usp=drivesdk" class="btn-magnet" target="_blank">Descargar Guía Gratis</a>
+                <p style="margin-top: 1rem; font-size: 0.8rem; opacity: 0.8;">O escribe GUÍA por WhatsApp y te la envío personalmente</p>
+                <a href="https://wa.me/584242013631?text=GUÍA" style="color: var(--blanco); text-decoration: underline; font-size: 0.85rem;">Solicitar por WhatsApp →</a>
+            </div>
+        </section>
+
+        <!-- Zonas de Domicilio - ACTUALIZADAS -->
+        <section class="section animate-on-scroll">
+            <h2 class="section-title">Zonas de Domicilio</h2>
+            <p style="font-size: 0.9rem; color: var(--gris-medio); margin-bottom: 1rem;">
+                Actualmente atiendo en estas zonas. ¿No estás segura si llego a tu área? ¡Escríbeme y lo confirmamos!
+            </p>
+            
+            <div class="zones-list">
+                <span class="zone-tag">📍 Caracas</span>
+                <span class="zone-tag">📍 Guarenas</span>
+                <span class="zone-tag">📍 Guatire</span>
+                <span class="zone-tag">📍 Otra ciudad</span>
+            </div>
+            
+            <a href="https://wa.me/584242013631?text=Hola,%20quiero%20consultar%20si%20haces%20domicilio%20a%20mi%20zona" class="btn-secondary" target="_blank" style="margin-top: 1.5rem;">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                Consultar Mi Zona
+            </a>
+        </section>
+
+        <!-- Ver Catálogo -->
+        <section class="section animate-on-scroll">
+            <h2 class="section-title">Inspiración de Looks</h2>
+            <p style="font-size: 0.9rem; color: var(--gris-medio); margin-bottom: 1rem;">
+                Explora nuestros outfits y encuentra tu estilo. Recuerda: no vendemos stock, creamos looks personalizados para ti.
+            </p>
+            
+            <a href="https://instagram.com/coffeemodave" class="btn-secondary" target="_blank">
+                <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                Ver Catálogo en Instagram
+            </a>
+        </section>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="social-links">
+            <a href="https://instagram.com/coffeemodave" target="_blank" aria-label="Instagram">
+                <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+            </a>
+            <a href="https://wa.me/584242013631" target="_blank" aria-label="WhatsApp">
+                <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+            </a>
+        </div>
+        <p class="footer-text">Hecho con 💚 en Venezuela</p>
+        <p class="footer-signature">Coffee Moda © 2020-2025</p>
+    </footer>
+
+    <script>
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-on-scroll').forEach((el) => observer.observe(el));
+
+        console.log('🚀 Coffee Moda Landing Page lista');
+    </script>
+
+</body>
+</html>
